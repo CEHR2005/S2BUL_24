@@ -1,6 +1,11 @@
 # Movie Rating Application
 
-A full-stack application for rating and reviewing movies, built with React (frontend) and FastAPI (backend).
+An academic full-stack application for rating and reviewing movies, built with React/TypeScript, FastAPI, SQLAlchemy and PostgreSQL.
+
+The project demonstrates REST API design, JWT authentication, relational data modeling, ratings and demographic statistics. Backend pytest tests and frontend Vitest tests live in the linked component repositories. Their presence does not imply a verified coverage percentage.
+
+- [Backend source and tests](https://github.com/CEHR2005/S2BUL_24-BackEnd)
+- [Frontend source and tests](https://github.com/CEHR2005/S2BUL_24-FrontEnd)
 
 ## Project Structure
 
@@ -18,14 +23,20 @@ A full-stack application for rating and reviewing movies, built with React (fron
 1. Clone the repository:
 
 ```bash
-git clone <repository-url>
-cd <repository-directory>
+git clone --recurse-submodules https://github.com/CEHR2005/S2BUL_24.git
+cd S2BUL_24
+```
+
+For an existing clone, initialize the component repositories first:
+
+```bash
+git submodule update --init --recursive
 ```
 
 2. Start the application using Docker Compose:
 
 ```bash
-docker-compose up
+docker compose up --build
 ```
 
 This will start three services:
@@ -36,6 +47,12 @@ This will start three services:
 3. Access the application:
    - Frontend: http://localhost:5173
    - Backend API documentation: http://localhost:8000/docs
+
+## Local demo scope
+
+The checked-in Compose configuration uses development credentials, publishes the database port and starts development servers. Run it in a trusted local environment; it is not a production deployment configuration. Replace the JWT secret and database credentials and review service exposure before deploying it elsewhere.
+
+This README describes the checked-in configuration; the application was not re-run as part of the portfolio documentation update.
 
 ## Development
 
